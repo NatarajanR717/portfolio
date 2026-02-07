@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  
+  --color-glass-border: var(--glass-border);
+  --color-glass-surface: var(--glass-surface);
+  
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.8s ease-out forwards;
+  
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Default Theme (Dark / Cosmic) */
+  --background: #030712; /* gray-950 */
+  --foreground: #f9fafb; /* gray-50 */
+  --primary: #06b6d4; /* cyan-500 */
+  --secondary: #6366f1; /* indigo-500 */
+  --accent: #22d3ee; /* cyan-400 */
+  
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-surface: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme='light'] {
+  --background: #ffffff;
+  --foreground: #0f172a; /* slate-900 */
+  --primary: #0ea5e9; /* sky-500 */
+  --secondary: #4f46e5; /* indigo-600 */
+  --accent: #0284c7; /* sky-600 */
+  
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-surface: rgba(255, 255, 255, 0.7); /* More opaque for light mode */
+}
+
+[data-theme='midnight'] {
+  --background: #0f0a1e; /* deep purple bg */
+  --foreground: #e9d5ff; /* purple-100 */
+  --primary: #d946ef; /* fuchsia-500 */
+  --secondary: #8b5cf6; /* violet-500 */
+  --accent: #f0abfc; /* fuchsia-300 */
+  
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-surface: rgba(139, 92, 246, 0.05); /* violet tint */
+}
+
+/* Glassmorphism Utilities */
+@utility glass {
+  background: var(--color-glass-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-glass-border);
+}
+
+@utility glass-hover {
+  transition-property: all;
+  transition-duration: 300ms;
+  &:hover {
+    background: var(--glass-surface);
+    filter: brightness(1.1);
+    border-color: var(--primary);
+    opacity: 1;
   }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 20px rgba(6, 182, 212, 0.5); /* Cyan glow */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
 }
